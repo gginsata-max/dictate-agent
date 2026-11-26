@@ -1,0 +1,40 @@
+llm:
+  fast_model: gemini-3.1-flash-lite
+  synthesis_model: gemini-3-flash
+  evaluator_model: gemini-3-flash
+  temperature: 0.2
+  subagent_max_tokens: 550
+  synthesis_max_tokens: 2000
+  evaluator_max_tokens: 650
+  max_refinement_rounds: 2
+  target_score: 12.0
+
+stt:
+  model_size: base
+  compute_type: int8
+  language: tr
+  cpu_threads: 4
+  idle_unload_seconds: 300
+  sample_rate: 16000
+  vad_silence_ms: 750
+  max_chunk_seconds: 6.0
+
+server:
+  host: 127.0.0.1
+  port: 8795
+  ipc_socket: /tmp/dictate_agent.sock
+
+security:
+  allowed_read_roots:
+    - /home/me/kod
+  mcp_config_path: /home/me/.gemini/config/mcp_config.json
+  mcp_readonly_allowlist:
+    - project_status
+    - code_search
+    - architecture_map
+    - memory_query
+    - file_brief
+    - impact_analysis
+
+clipboard:
+  auto_copy: true

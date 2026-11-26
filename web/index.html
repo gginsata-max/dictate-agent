@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dictate Agent — Prompt İstihbarat Paneli</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Dictate Agent <span id="healthBadge" class="badge">Bağlanıyor...</span></div>
+    <div class="controls">
+      <select id="modeSelect">
+        <option value="deep">Derin Mod (3 Alt-Ajan + 0-15 Puan)</option>
+        <option value="fast">Hızlı Mod</option>
+      </select>
+      <input id="projectPath" type="text" placeholder="Aktif proje yolu (ör. /home/me/kod/...)" />
+      <button id="micBtn" class="btn primary">Mikrofon Başlat</button>
+      <button id="newSessionBtn" class="btn">+ Yeni Oturum</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <h3>Geçmiş Oturumlar</h3>
+      <div id="sessionsList" class="list"></div>
+      <h3>Aktif Modeller</h3>
+      <div id="modelConfig" class="mini-card"></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="dictate-box">
+        <textarea id="dictateInput" rows="4" placeholder="Dikte metni burada akar veya doğrudan yazıp Derle'ye basın..."></textarea>
+        <div class="dictate-actions">
+          <span id="liveStatus" class="status-text">Hazır</span>
+          <button id="processBtn" class="btn success">Derle & Puanla</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="chatTab">Sohbet & Nihai Çıktı</button>
+        <button class="tab" data-tab="agentsTab">Alt-Ajanlar & 0–15 Puan</button>
+        <button class="tab" data-tab="memoryTab">Hafıza & Vizyon</button>
+        <button class="tab" data-tab="knowledgeTab">Kurallar & İş Akışları</button>
+      </div>
+
+      <div id="chatTab" class="tab-panel active">
+        <div id="chatLog" class="chat-log"></div>
+        <div class="chat-form">
+          <input id="chatInput" type="text" placeholder="Çıktıyı sohbet ederek geliştirin (web ara, MCP oku, detay ekle)..." />
+          <button id="sendChatBtn" class="btn primary">Gönder</button>
+        </div>
+        <div class="final-box">
+          <div class="final-header">
+            <span>Nihai Çıktı <strong id="scoreBadge" class="score-pill">--/15</strong></span>
+            <button id="copyBtn" class="btn">Panoya Kopyala</button>
+          </div>
+          <textarea id="finalOutput" rows="8"></textarea>
+        </div>
+      </div>
+
+      <div id="agentsTab" class="tab-panel">
+        <div id="evaluationCard" class="card"></div>
+        <div id="agentRunsList" class="cards-grid"></div>
+      </div>
+
+      <div id="memoryTab" class="tab-panel">
+        <div class="split-2">
+          <div>
+            <h4>Hafızalar (FTS5)</h4>
+            <div class="inline-row">
+              <input id="memSearch" type="text" placeholder="Hafıza ara..." />
+              <button id="memSearchBtn" class="btn">Ara</button>
+            </div>
+            <div id="memoriesList" class="list"></div>
+          </div>
+          <div>
+            <h4>Vizyonlar</h4>
+            <div class="inline-row">
+              <input id="visionTitle" type="text" placeholder="Vizyon başlığı" />
+              <input id="visionStmt" type="text" placeholder="Vizyon ifadesi" />
+              <button id="addVisionBtn" class="btn success">Ekle</button>
+            </div>
+            <div id="visionsList" class="list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="knowledgeTab" class="tab-panel">
+        <div id="knowledgeList" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
